@@ -1,0 +1,56 @@
+{
+  "spider": {
+    "timeout": 10000,
+    "retries": 3,
+    "delay": 1000,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36",
+    "maxConcurrent": 5,
+    "respectRobotsTxt": true
+  },
+  "browser": {
+    "headless": true,
+    "timeout": 30000,
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36",
+    "args": [
+      "--no-sandbox",
+      "--disable-setuid-sandbox",
+      "--disable-dev-shm-usage",
+      "--disable-gpu"
+    ]
+  },
+  "output": {
+    "dataDir": "./data",
+    "logsDir": "./logs",
+    "format": "json",
+    "timestamp": true,
+    "compression": false
+  },
+  "logging": {
+    "level": "info",
+    "console": true,
+    "file": true,
+    "maxFileSize": "10MB",
+    "maxFiles": 5
+  },
+  "rateLimit": {
+    "enabled": true,
+    "requestsPerSecond": 2,
+    "burstLimit": 10,
+    "randomDelay": {
+      "min": 1000,
+      "max": 3000
+    }
+  },
+  "proxy": {
+    "enabled": false,
+    "host": "",
+    "port": 0,
+    "username": "",
+    "password": "",
+    "rotation": false
+  }
+}

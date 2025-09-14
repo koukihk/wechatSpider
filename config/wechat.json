@@ -1,0 +1,65 @@
+{
+  "wechat": {
+    "browser": {
+      "headless": false,
+      "timeout": 60000,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "args": [
+        "--no-sandbox",
+        "--disable-setuid-sandbox",
+        "--disable-dev-shm-usage",
+        "--disable-blink-features=AutomationControlled",
+        "--disable-extensions",
+        "--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+      ]
+    },
+    "scraping": {
+      "maxArticles": 50,
+      "saveIndividually": true,
+      "includeComments": true,
+      "includeImages": true,
+      "scrollDelay": 2000,
+      "articleDelay": {
+        "min": 2000,
+        "max": 5000
+      },
+      "commentLoadDelay": 1500
+    },
+    "selectors": {
+      "articleLinks": "a[href*='mp.weixin.qq.com']",
+      "title": "#activity-name, .rich_media_title",
+      "author": ".rich_media_meta_text, .account_nickname",
+      "publishTime": "#publish_time, .rich_media_meta_text",
+      "content": "#js_content, .rich_media_content",
+      "images": "#js_content img, .rich_media_content img",
+      "readCount": "#readNum, .read_num",
+      "likeCount": "#likeNum, .like_num",
+      "commentSection": ".discuss_container, #js_cmt_area, .comment_area",
+      "commentItems": ".discuss_item, .comment_item, .cmt_item",
+      "loadMoreComments": ".more_comment, .load_more",
+      "loadMoreArticles": ".more_msg"
+    },
+    "output": {
+      "dataDir": "./data/wechat",
+      "articlePrefix": "wechat_article",
+      "summaryPrefix": "wechat_summary",
+      "format": "json",
+      "includeMetadata": true
+    },
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerMinute": 10,
+      "respectRobots": false,
+      "randomDelay": true
+    },
+    "errorHandling": {
+      "maxRetries": 3,
+      "retryDelay": 5000,
+      "continueOnError": true,
+      "saveErrors": true
+    }
+  }
+}
